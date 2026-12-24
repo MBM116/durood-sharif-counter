@@ -16,43 +16,44 @@ same Wi-Fi).
 1. [Features](#-features)
 2. [Tech Stack](#-tech-stack)
 3. [Prerequisites](#-prerequisites)
-4. [Quick Start (Local)](#-quick-start-local)
-5. [🌐 Access from Another Device (LAN Sharing)](#-access-from-another-device-lan-sharing)
-6. [Database Schema](#-database-schema)
-7. [API Reference](#-api-reference)
-8. [How Multi-Counter Works](#-how-multi-counter-works)
-9. [How Year Isolation Works](#-how-year-isolation-works)
-10. [Year-Scoped Clear (✕ Button)](#-year-scoped-clear--button)
-11. [UI Reference](#-ui-reference)
-12. [Favicon](#-favicon)
-13. [Production Build](#-production-build)
-14. [Troubleshooting](#-troubleshooting)
-15. [Reset / Backup Data](#-reset--backup-data)
-16. [Project Structure](#-project-structure)
-17. [License](#-license)
+4. [Clone the Project (from GitHub)](#-clone-the-project-from-github)
+5. [Quick Start (Local)](#-quick-start-local)
+6. [🌐 Access from Another Device (LAN Sharing)](#-access-from-another-device-lan-sharing)
+7. [Database Schema](#-database-schema)
+8. [API Reference](#-api-reference)
+9. [How Multi-Counter Works](#-how-multi-counter-works)
+10. [How Year Isolation Works](#-how-year-isolation-works)
+11. [Year-Scoped Clear (✕ Button)](#-year-scoped-clear--button)
+12. [UI Reference](#-ui-reference)
+13. [Favicon](#-favicon)
+14. [Production Build](#-production-build)
+15. [Troubleshooting](#-troubleshooting)
+16. [Reset / Backup Data](#-reset--backup-data)
+17. [Project Structure](#-project-structure)
+18. [License](#-license)
 
 ---
 
 ## ✨ Features
 
-| #   | Feature                                                                                                 |
-| --- | ------------------------------------------------------------------------------------------------------- |
-| 1   | **Dynamic Year Selector** — saved years dropdown + add any custom year (1900–2200)                      |
-| 2   | **Strict Per-Year Isolation** — new year starts empty; edits never leak across years                    |
-| 3   | **Multiple Personal Counters** — add named counters (Durood Sharif, Astaghfar, etc.)                    |
-| 4   | **Custom Counter Titles** — editable titles (rename any counter)                                        |
-| 5   | **Per-Counter Isolation** — every cell keyed by `(year, counter_id, month, day)`                        |
-| 6   | **Yearly Summary** — cumulative total per counter for the selected year, with mini sparklines & share % |
-| 7   | **Monthly Summary Table** — per-month totals for every counter + monthly & yearly grand totals          |
-| 8   | **Locked Fields** — month names, dates, weekdays, totals are read-only                                  |
-| 9   | **Editable “# Count” only** — single editable column per day, per counter, per year                     |
-| 10  | **Year-Scoped Clear** — click ✕ on a counter tab to clear **only that counter for the selected year**   |
-| 11  | **VIP Dark UI** — obsidian background, gold gradients, Cinzel display type, glassmorphism               |
-| 12  | **Animated Visualizations** — stacked bar chart, sparklines, count-up totals                            |
-| 13  | **Debounced Auto-Save** — 450 ms debounce + instant flush on blur                                       |
-| 14  | **LAN Sharing** — accessible from any device on the same Wi-Fi (phone, tablet, another PC)              |
-| 15  | **VIP Favicon** — single SVG file with gold star on obsidian                                            |
-| 16  | **Responsive** — 1→4 column grid on mobile → desktop                                                    |
+| # | Feature |
+|---|---------|
+| 1 | **Dynamic Year Selector** — saved years dropdown + add any custom year (1900–2200) |
+| 2 | **Strict Per-Year Isolation** — new year starts empty; edits never leak across years |
+| 3 | **Multiple Personal Counters** — add named counters (Durood Sharif, Astaghfar, etc.) |
+| 4 | **Custom Counter Titles** — editable titles (rename any counter) |
+| 5 | **Per-Counter Isolation** — every cell keyed by `(year, counter_id, month, day)` |
+| 6 | **Yearly Summary** — cumulative total per counter for the selected year, with mini sparklines & share % |
+| 7 | **Monthly Summary Table** — per-month totals for every counter + monthly & yearly grand totals |
+| 8 | **Locked Fields** — month names, dates, weekdays, totals are read-only |
+| 9 | **Editable “# Count” only** — single editable column per day, per counter, per year |
+| 10 | **Year-Scoped Clear** — click ✕ on a counter tab to clear **only that counter for the selected year** |
+| 11 | **VIP Dark UI** — obsidian background, gold gradients, Cinzel display type, glassmorphism |
+| 12 | **Animated Visualizations** — stacked bar chart, sparklines, count-up totals |
+| 13 | **Debounced Auto-Save** — 450 ms debounce + instant flush on blur |
+| 14 | **LAN Sharing** — accessible from any device on the same Wi-Fi (phone, tablet, another PC) |
+| 15 | **VIP Favicon** — single SVG file with gold star on obsidian |
+| 16 | **Responsive** — 1→4 column grid on mobile → desktop |
 
 ---
 
@@ -83,6 +84,43 @@ npm -v
 > **better-sqlite3** ships prebuilt binaries. If your platform must compile it,
 > install `python3` + `make` + `g++` (Linux/macOS) or “Desktop development with C++”
 > (Windows).
+
+---
+
+## 📥 Clone the Project (from GitHub)
+
+If you don't already have the project on your machine, clone it from GitHub first.
+
+### 1. Make sure Git is installed
+
+```bash
+git --version
+```
+
+If you don't have Git, install it from **https://git-scm.com/downloads** (or use
+Xcode Command Line Tools on macOS: `xcode-select --install`).
+
+### 2. Clone the repository
+
+```bash
+git clone https://github.com/mbm116/durood-sharif-counter.git
+```
+
+This creates a new folder called `durood-sharif-counter/` in your current directory,
+containing the full project (client + server).
+
+> **Already have the project?** If you downloaded a ZIP or already have an existing
+> folder, skip this step — you don't need to clone again.
+>
+> **Want a specific branch?** Add `--branch <name>` to the clone command:
+> ```bash
+> git clone --branch <branch-name> https://github.com/mbm116/durood-sharif-counter.git
+> ```
+
+### 3. Continue to Quick Start
+
+The next section (`Quick Start (Local)`) will `cd` into the cloned folder and install
+dependencies — no manual steps in between are needed.
 
 ---
 
@@ -163,10 +201,8 @@ Agar aap `--host` flag use karna pasand karte hain (alternative), `client/packag
 `server/index.js` me:
 
 ```js
-app.listen(PORT, "0.0.0.0", () => {
-  console.log(
-    `✦ Durood API running on http://localhost:${PORT} (LAN accessible)`,
-  );
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(`✦ Durood API running on http://localhost:${PORT} (LAN accessible)`);
 });
 ```
 
@@ -232,23 +268,23 @@ sudo /usr/libexec/ApplicationFirewall/socketfilterfw --unblockapp $(which node)
 
 ### 📱 Kaun sa URL use karein?
 
-| Device                      | URL                     |
-| --------------------------- | ----------------------- |
-| Same Mac (local)            | `http://localhost:5173` |
-| Phone / tablet (same Wi-Fi) | `http://<MAC-IP>:5173`  |
-| Another laptop (same Wi-Fi) | `http://<MAC-IP>:5173`  |
+| Device | URL |
+|---|---|
+| Same Mac (local) | `http://localhost:5173` |
+| Phone / tablet (same Wi-Fi) | `http://<MAC-IP>:5173` |
+| Another laptop (same Wi-Fi) | `http://<MAC-IP>:5173` |
 
 ### ⚠️ LAN Access ke Common Issues
 
-| Problem                                         | Reason                                    | Fix                                                                                               |
-| ----------------------------------------------- | ----------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| Vite sirf `Local:` dikhata hai, `Network:` nahi | `host` set nahi                           | `vite.config.js` me `host: '0.0.0.0'` add karein, restart karein                                  |
-| Mac par chalta hai, phone par timeout           | macOS firewall block                      | Allow `node` (upar dekhein)                                                                       |
-| Page load hoti hai, lekin API 404               | Proxy kaam nahi kar raha                  | `vite.config.js` me proxy target `http://localhost:4000` verify karein                            |
-| Phone par page load nahi hota hi                | Alag network / guest Wi-Fi / AP isolation | Dono devices same Wi-Fi par, guest network avoid karein                                           |
-| HMR (live reload) phone par kaam nahi karta     | Vite HMR wrong host                       | `vite.config.js` ke `server` me add karein:<br>`hmr: { host: '192.168.1.42' }` (apne IP ke saath) |
-| Vite port 5174 use kar raha hai                 | 5173 busy tha                             | Vite jo print kare wahi port use karein                                                           |
-| Colleague ka laptop reach nahi kar pata         | Different subnet / VLAN                   | Network-level restriction — router config chahiye                                                 |
+| Problem | Reason | Fix |
+|---|---|---|
+| Vite sirf `Local:` dikhata hai, `Network:` nahi | `host` set nahi | `vite.config.js` me `host: '0.0.0.0'` add karein, restart karein |
+| Mac par chalta hai, phone par timeout | macOS firewall block | Allow `node` (upar dekhein) |
+| Page load hoti hai, lekin API 404 | Proxy kaam nahi kar raha | `vite.config.js` me proxy target `http://localhost:4000` verify karein |
+| Phone par page load nahi hota hi | Alag network / guest Wi-Fi / AP isolation | Dono devices same Wi-Fi par, guest network avoid karein |
+| HMR (live reload) phone par kaam nahi karta | Vite HMR wrong host | `vite.config.js` ke `server` me add karein:<br>`hmr: { host: '192.168.1.42' }` (apne IP ke saath) |
+| Vite port 5174 use kar raha hai | 5173 busy tha | Vite jo print kare wahi port use karein |
+| Colleague ka laptop reach nahi kar pata | Different subnet / VLAN | Network-level restriction — router config chahiye |
 
 ### 🧪 Quick LAN Test
 
@@ -319,27 +355,27 @@ Base URL: `http://localhost:4000/api`
 
 ### Years
 
-| Method | Endpoint       | Body               | Description                      |
-| ------ | -------------- | ------------------ | -------------------------------- |
-| `GET`  | `/years`       | –                  | List all saved years             |
-| `POST` | `/years`       | `{ "year": 2028 }` | Add new (empty) year             |
-| `GET`  | `/years/:year` | –                  | Full year payload (all counters) |
+| Method | Endpoint | Body | Description |
+|---|---|---|---|
+| `GET` | `/years` | – | List all saved years |
+| `POST` | `/years` | `{ "year": 2028 }` | Add new (empty) year |
+| `GET` | `/years/:year` | – | Full year payload (all counters) |
 
 ### Counters
 
-| Method   | Endpoint                    | Body                      | Description                                          |
-| -------- | --------------------------- | ------------------------- | ---------------------------------------------------- |
-| `GET`    | `/counters`                 | –                         | List counters                                        |
-| `POST`   | `/counters`                 | `{ "name": "Astaghfar" }` | Add a counter                                        |
-| `PATCH`  | `/counters/:id`             | `{ "name": "New Name" }`  | Rename                                               |
-| `DELETE` | `/counters/:id`             | –                         | Delete counter (global, all years) — not bound to UI |
-| `DELETE` | `/years/:year/counters/:id` | –                         | **Clear one counter's counts for one year only**     |
+| Method | Endpoint | Body | Description |
+|---|---|---|---|
+| `GET` | `/counters` | – | List counters |
+| `POST` | `/counters` | `{ "name": "Astaghfar" }` | Add a counter |
+| `PATCH` | `/counters/:id` | `{ "name": "New Name" }` | Rename |
+| `DELETE` | `/counters/:id` | – | Delete counter (global, all years) — not bound to UI |
+| `DELETE` | `/years/:year/counters/:id` | – | **Clear one counter's counts for one year only** |
 
 ### Counts
 
-| Method | Endpoint             | Body                                                    | Description     |
-| ------ | -------------------- | ------------------------------------------------------- | --------------- |
-| `PUT`  | `/years/:year/count` | `{ "counterId": 1, "month": 1, "day": 5, "count": 12 }` | Upsert one cell |
+| Method | Endpoint | Body | Description |
+|---|---|---|---|
+| `PUT` | `/years/:year/count` | `{ "counterId": 1, "month": 1, "day": 5, "count": 12 }` | Upsert one cell |
 
 ### `GET /years/:year` response shape
 
@@ -402,12 +438,12 @@ curl -X DELETE http://localhost:4000/api/years/2027/counters/1
 
 ## 📅 How Year Isolation Works
 
-| Action                  | Result                                                       |
-| ----------------------- | ------------------------------------------------------------ |
-| Switch year in dropdown | Loads only that year's rows — other years untouched          |
-| Add new year            | Empty `years` row → every day blank, totals 0                |
-| Type in 2027            | Only `(2027, counter, month, day)` written; 2028 stays empty |
-| Switch back to 2027     | All previously typed counts reappear                         |
+| Action | Result |
+|---|---|
+| Switch year in dropdown | Loads only that year's rows — other years untouched |
+| Add new year | Empty `years` row → every day blank, totals 0 |
+| Type in 2027 | Only `(2027, counter, month, day)` written; 2028 stays empty |
+| Switch back to 2027 | All previously typed counts reappear |
 
 **Year list** is global; **counts** are per `(year, counter, month, day)`.
 
@@ -417,7 +453,7 @@ curl -X DELETE http://localhost:4000/api/years/2027/counters/1
 
 Hover any **counter tab** → click **✕** → confirmation modal:
 
-> _"This removes **ASTAGHFAR** from **2027** only. Other years are untouched, and the counter stays available for future entries."_
+> *"This removes **ASTAGHFAR** from **2027** only. Other years are untouched, and the counter stays available for future entries."*
 
 Then click **Clear 2027**.
 
@@ -438,19 +474,19 @@ Then click **Clear 2027**.
 
 ## 🎨 UI Reference
 
-| Element                    | Editable? | Notes                                         |
-| -------------------------- | --------- | --------------------------------------------- |
-| Year dropdown              | ✅        | Switch or add a year                          |
-| Month name                 | ❌        | Locked, Cinzel gold                           |
-| Date / weekday             | ❌        | Locked, computed from selected year           |
-| Month total badge          | ❌        | Auto-computed from `# Count`                  |
-| “# Count” input            | ✅        | Numeric only, debounced save                  |
-| Counter title (above grid) | ✅        | Rename any counter                            |
-| Grand Total                | ❌        | Animated count-up                             |
-| Yearly Summary cards       | ❌        | Per-counter cumulative + share % + sparkline  |
-| Monthly Summary table      | ❌        | 12 rows × counters + grand totals             |
-| Stacked bar chart          | ❌        | Auto-reflects selected year                   |
-| Counter tab ✕              | ✅        | Clear that counter for the selected year only |
+| Element | Editable? | Notes |
+|---|---|---|
+| Year dropdown | ✅ | Switch or add a year |
+| Month name | ❌ | Locked, Cinzel gold |
+| Date / weekday | ❌ | Locked, computed from selected year |
+| Month total badge | ❌ | Auto-computed from `# Count` |
+| “# Count” input | ✅ | Numeric only, debounced save |
+| Counter title (above grid) | ✅ | Rename any counter |
+| Grand Total | ❌ | Animated count-up |
+| Yearly Summary cards | ❌ | Per-counter cumulative + share % + sparkline |
+| Monthly Summary table | ❌ | 12 rows × counters + grand totals |
+| Stacked bar chart | ❌ | Auto-reflects selected year |
+| Counter tab ✕ | ✅ | Clear that counter for the selected year only |
 
 ---
 
@@ -467,13 +503,10 @@ Single SVG file at `client/public/favicon.svg` — obsidian squircle, gold star,
 Preview: `http://localhost:5173/favicon.svg`
 
 > **Safari note (optional):** Safari purane versions me SVG favicon ignore karta hai. PNG fallback generate karne ke liye:
->
 > ```bash
 > cd client/public && qlmanage -t -s 512 -o . favicon.svg
 > ```
->
 > Phir `index.html` me add karein:
->
 > ```html
 > <link rel="icon" type="image/png" href="/favicon.svg.png" />
 > ```
@@ -494,13 +527,13 @@ Static bundle: `client/dist/`
 `server/index.js` me add karein:
 
 ```js
-import path from "node:path";
-import { fileURLToPath } from "node:url";
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-app.use(express.static(path.join(__dirname, "..", "client", "dist")));
-app.get("*", (_req, res) =>
-  res.sendFile(path.join(__dirname, "..", "client", "dist", "index.html")),
+app.use(express.static(path.join(__dirname, '..', 'client', 'dist')));
+app.get('*', (_req, res) =>
+  res.sendFile(path.join(__dirname, '..', 'client', 'dist', 'index.html'))
 );
 ```
 
@@ -516,16 +549,16 @@ Aur visit karein: `http://<MAC-IP>:4000` (LAN se bhi accessible).
 
 ## 🔍 Troubleshooting
 
-| Problem                                 | Fix                                                                                                                                   |
-| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| `EADDRINUSE` on 4000                    | `lsof -ti:4000 \| xargs kill -9`, ya `PORT=4001 npm --prefix server run dev`                                                          |
-| `EADDRINUSE` on 5173                    | Vite auto-pick karega 5174; wahi URL use karein                                                                                       |
-| `better-sqlite3` install fails          | Build tools: macOS `xcode-select --install`; Linux `sudo apt install build-essential python3`; Windows “Desktop development with C++” |
-| Client shows “Failed to fetch”          | Server running hai? Check terminal 4000                                                                                               |
-| Blank page after adding a year          | Refresh — year list re-fetch hoga                                                                                                     |
-| LAN se access nahi ho raha              | Upar ka [LAN Access](#-access-from-another-device-lan-sharing) section dekhein                                                        |
-| Phone par load hota hai, save nahi hota | Express server bhi chal raha ho; `curl http://<IP>:4000/api/years` test karein                                                        |
-| Vite Network URL nahi dikha raha        | `vite.config.js` me `host: '0.0.0.0'` add karein, restart                                                                             |
+| Problem | Fix |
+|---|---|
+| `EADDRINUSE` on 4000 | `lsof -ti:4000 \| xargs kill -9`, ya `PORT=4001 npm --prefix server run dev` |
+| `EADDRINUSE` on 5173 | Vite auto-pick karega 5174; wahi URL use karein |
+| `better-sqlite3` install fails | Build tools: macOS `xcode-select --install`; Linux `sudo apt install build-essential python3`; Windows “Desktop development with C++” |
+| Client shows “Failed to fetch” | Server running hai? Check terminal 4000 |
+| Blank page after adding a year | Refresh — year list re-fetch hoga |
+| LAN se access nahi ho raha | Upar ka [LAN Access](#-access-from-another-device-lan-sharing) section dekhein |
+| Phone par load hota hai, save nahi hota | Express server bhi chal raha ho; `curl http://<IP>:4000/api/years` test karein |
+| Vite Network URL nahi dikha raha | `vite.config.js` me `host: '0.0.0.0'` add karein, restart |
 
 ---
 
@@ -552,7 +585,7 @@ DB fresh banega, seed year `2027` default.
 `server/index.js`:
 
 ```js
-const DEFAULT_YEAR = 2027; // change this
+const DEFAULT_YEAR = 2027;   // change this
 ```
 
 ---
@@ -589,7 +622,7 @@ durood-sharif-counter/
             ├── Header.jsx
             ├── MonthCard.jsx
             ├── YearChart.jsx
-            ├── YearlySummary.jsx    # NEW — per-counter yearly totals
+            ├── YearlySummary.jsx    # per-counter yearly totals
             ├── MonthlySummary.jsx   # monthly table per counter
             └── CounterTabs.jsx      # tabs + add + ✕ clear
 ```
