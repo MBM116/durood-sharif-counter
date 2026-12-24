@@ -496,9 +496,18 @@ function StatChip({ label, value }) {
 
 function CounterTitleInput({ counter, onRename }) {
   const [value, setValue] = useState(counter.name);
+  const taRef = useRef(null);
+
   useEffect(() => {
     setValue(counter.name);
   }, [counter.id]);
+
+  useEffect(() => {
+    const ta = taRef.current;
+    if (!ta) return;
+    ta.style.height = "auto";
+    ta.style.height = `${ta.scrollHeight}px`;
+  }, [value]);
 
   const handleBlur = () => {
     const trimmed = value.trim();
@@ -510,15 +519,21 @@ function CounterTitleInput({ counter, onRename }) {
   };
 
   return (
-    <input
+    <textarea
+      ref={taRef}
       value={value}
       onChange={(e) => setValue(e.target.value)}
       onBlur={handleBlur}
       onKeyDown={(e) => {
-        if (e.key === "Enter") e.currentTarget.blur();
+        if (e.key === "Enter" && !e.shiftKey) {
+          e.preventDefault();
+          e.currentTarget.blur();
+        }
       }}
-      maxLength={60}
-      className="w-full font-display text-2xl sm:text-3xl bg-transparent border-b border-gold/30 focus:border-gold text-transparent bg-clip-text bg-gradient-to-r from-gold-light via-gold to-gold-dark outline-none pb-1 transition"
+      rows={1}
+      maxLength={2000}
+      aria-label="Counter title"
+      className="w-full font-display text-2xl sm:text-3xl bg-transparent border-b border-gold/30 focus:border-gold text-transparent bg-clip-text bg-gradient-to-r from-gold-light via-gold to-gold-dark outline-none pb-1 transition resize-none overflow-hidden leading-tight whitespace-pre-wrap break-words"
     />
   );
 }

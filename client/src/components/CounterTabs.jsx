@@ -35,7 +35,7 @@ export default function CounterTabs({
   const deleteTarget = counters.find((c) => c.id === confirmDelete);
 
   return (
-    <div className="flex items-center gap-2 flex-wrap">
+    <div className="flex items-start gap-2 flex-wrap">
       {counters.map((c) => {
         const isActive = c.id === activeId;
         return (
@@ -44,25 +44,28 @@ export default function CounterTabs({
             layout
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="relative"
+            className="relative max-w-full"
           >
             <button
               onClick={() => onSelect(c.id)}
-              className={`group flex items-center gap-2 rounded-xl border px-4 py-2.5 transition ${
+              className={`group flex items-center gap-2 rounded-xl border px-4 py-2.5 transition max-w-full text-left ${
                 isActive
                   ? "border-gold/60 bg-gradient-to-br from-gold-light/20 via-gold/10 to-gold-dark/20 shadow-gold"
                   : "border-white/10 bg-white/[0.03] hover:border-gold/30 hover:bg-white/[0.06]"
               }`}
             >
+              {/* Wrap-capable name span */}
               <span
-                className={`font-display tracking-[0.12em] text-sm ${
+                className={`font-display tracking-[0.12em] text-sm leading-snug text-left whitespace-normal break-words min-w-0 ${
                   isActive ? "text-gold-light" : "text-white/70"
                 }`}
               >
                 {c.name}
               </span>
+
+              {/* Never shrink — stay visible next to wrapped name */}
               <span
-                className={`text-[11px] tabular-nums ${
+                className={`text-[11px] tabular-nums shrink-0 ${
                   isActive ? "text-gold/70" : "text-white/35"
                 }`}
               >
@@ -82,7 +85,7 @@ export default function CounterTabs({
                     setConfirmDelete(c.id);
                   }
                 }}
-                className="ml-1 opacity-0 group-hover:opacity-100 focus:opacity-100 transition text-white/30 hover:text-rose-400 cursor-pointer"
+                className="ml-1 shrink-0 opacity-0 group-hover:opacity-100 focus:opacity-100 transition text-white/30 hover:text-rose-400 cursor-pointer"
                 aria-label={`Delete ${c.name} from ${year}`}
                 title={`Delete ${c.name} from ${year}`}
               >
@@ -108,29 +111,33 @@ export default function CounterTabs({
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.9 }}
-            className="flex items-center gap-2 rounded-xl border border-gold/40 bg-white/[0.05] px-2 py-1.5"
+            className="flex items-center gap-2 rounded-xl border border-gold/40 bg-white/[0.05] px-2 py-1.5 max-w-full"
           >
-            <input
+            <textarea
               ref={inputRef}
               value={name}
               onChange={(e) => setName(e.target.value)}
               onKeyDown={(e) => {
-                if (e.key === "Enter") submit();
+                if (e.key === "Enter" && !e.shiftKey) {
+                  e.preventDefault();
+                  submit();
+                }
                 if (e.key === "Escape") cancel();
               }}
-              placeholder="e.g. Astaghfar"
-              maxLength={60}
-              className="bg-transparent px-2 py-1 text-sm text-gold-light outline-none w-40 placeholder:text-white/30"
+              placeholder="e.g. Astaghfar · Shift+Enter for new line"
+              rows={1}
+              maxLength={2000}
+              className="bg-transparent px-2 py-1 text-sm text-gold-light outline-none w-56 sm:w-72 min-w-0 placeholder:text-white/30 resize-none overflow-hidden leading-snug whitespace-pre-wrap break-words"
             />
             <button
               onClick={submit}
-              className="rounded-lg bg-gradient-to-br from-gold-light via-gold to-gold-dark text-ink-900 text-xs font-semibold px-3 py-1.5 hover:brightness-110 transition"
+              className="rounded-lg bg-gradient-to-br from-gold-light via-gold to-gold-dark text-ink-900 text-xs font-semibold px-3 py-1.5 hover:brightness-110 transition shrink-0"
             >
               Add
             </button>
             <button
               onClick={cancel}
-              className="rounded-lg bg-white/5 text-white/60 text-xs px-3 py-1.5 hover:bg-white/10 transition"
+              className="rounded-lg bg-white/5 text-white/60 text-xs px-3 py-1.5 hover:bg-white/10 transition shrink-0"
             >
               Cancel
             </button>
@@ -173,9 +180,9 @@ export default function CounterTabs({
               <h3 className="font-display text-lg text-white/90 mb-2">
                 Delete Counter?
               </h3>
-              <p className="text-sm text-white/60 mb-5 leading-relaxed">
+              <p className="text-sm text-white/60 mb-5 leading-relaxed break-words">
                 This permanently removes{" "}
-                <span className="text-gold uppercase font-semibold tracking-wide">
+                <span className="text-gold uppercase font-semibold tracking-wide break-words">
                   {deleteTarget.name}
                 </span>{" "}
                 and all its saved counts from{" "}

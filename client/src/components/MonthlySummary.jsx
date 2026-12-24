@@ -1,9 +1,12 @@
-import { motion } from 'framer-motion';
-import { MONTHS } from '../constants';
+import { motion } from "framer-motion";
+import { MONTHS } from "../constants";
 
 export default function MonthlySummary({
-  counters, monthlyByCounter, counterGrandTotals,
-  monthlyGrandTotals, grandTotal,
+  counters,
+  monthlyByCounter,
+  counterGrandTotals,
+  monthlyGrandTotals,
+  grandTotal,
 }) {
   return (
     <motion.div
@@ -20,7 +23,11 @@ export default function MonthlySummary({
                 Month
               </th>
               {counters.map((c) => (
-                <th key={c.id} className="px-4 py-3 text-right text-[10px] uppercase tracking-[0.25em] text-gold-light/80 font-medium whitespace-nowrap">
+                <th
+                  key={c.id}
+                  className="px-4 py-3 text-right text-[10px] uppercase tracking-[0.25em] text-gold-light/80 font-medium whitespace-normal break-words leading-snug max-w-[180px] align-bottom"
+                  title={c.name}
+                >
                   {c.name}
                 </th>
               ))}
@@ -31,12 +38,18 @@ export default function MonthlySummary({
           </thead>
           <tbody>
             {MONTHS.map((name, i) => (
-              <tr key={name} className="border-b border-white/[0.05] hover:bg-white/[0.02] transition">
+              <tr
+                key={name}
+                className="border-b border-white/[0.05] hover:bg-white/[0.02] transition"
+              >
                 <td className="sticky left-0 z-10 bg-ink-800 px-4 py-2.5 text-white/70 text-[13px]">
                   {name}
                 </td>
                 {counters.map((c) => (
-                  <td key={c.id} className="px-4 py-2.5 text-right tabular-nums text-white/75">
+                  <td
+                    key={c.id}
+                    className="px-4 py-2.5 text-right tabular-nums text-white/75"
+                  >
                     {((monthlyByCounter[c.id] || [])[i] || 0).toLocaleString()}
                   </td>
                 ))}
@@ -52,7 +65,10 @@ export default function MonthlySummary({
                 Total
               </td>
               {counters.map((c) => (
-                <td key={c.id} className="px-4 py-3 text-right tabular-nums font-display text-gold-light">
+                <td
+                  key={c.id}
+                  className="px-4 py-3 text-right tabular-nums font-display text-gold-light"
+                >
                   {(counterGrandTotals[c.id] || 0).toLocaleString()}
                 </td>
               ))}

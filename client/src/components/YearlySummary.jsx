@@ -20,7 +20,6 @@ export default function YearlySummary({
       transition={{ duration: 0.5 }}
       className="rounded-2xl border border-white/10 bg-ink-800/60 backdrop-blur-xl p-5 sm:p-6"
     >
-      {/* Header */}
       <div className="flex items-end justify-between gap-4 mb-5 flex-wrap">
         <div>
           <h2 className="font-display tracking-[0.25em] text-sm text-gold-light uppercase">
@@ -40,7 +39,6 @@ export default function YearlySummary({
         </div>
       </div>
 
-      {/* Per-counter cards */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {counters.map((c, idx) => {
           const total = counterGrandTotals[c.id] || 0;
@@ -63,14 +61,14 @@ export default function YearlySummary({
                 delay: idx * 0.05,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="relative overflow-hidden rounded-2xl border border-gold/15 bg-gradient-to-br from-ink-700/70 via-ink-800/70 to-ink-900/70 p-5"
+              className="relative overflow-hidden rounded-2xl border border-gold/15 bg-gradient-to-br from-ink-700/70 via-ink-800/70 to-ink-900/70 p-5 flex flex-col"
             >
               <div className="pointer-events-none absolute -top-16 -right-12 w-40 h-40 rounded-full bg-gold/10 blur-3xl" />
 
-              {/* Title + share % */}
-              <div className="flex items-center justify-between gap-2">
+              <div className="flex items-start justify-between gap-2">
+                {/* Was: truncate → now wraps freely */}
                 <h3
-                  className="font-display tracking-[0.14em] text-[13px] text-gold-light truncate"
+                  className="font-display tracking-[0.14em] text-[13px] text-gold-light whitespace-normal break-words leading-snug min-w-0"
                   title={c.name}
                 >
                   {c.name}
@@ -80,7 +78,6 @@ export default function YearlySummary({
                 </span>
               </div>
 
-              {/* Cumulative total */}
               <p className="mt-2 font-display text-3xl tabular-nums text-transparent bg-clip-text bg-gradient-to-r from-gold-light via-gold to-gold-dark">
                 {total.toLocaleString()}
               </p>
@@ -88,7 +85,6 @@ export default function YearlySummary({
                 Cumulative · {year}
               </p>
 
-              {/* Progress vs largest counter */}
               <div className="mt-4 h-1.5 rounded-full bg-white/10 overflow-hidden">
                 <motion.div
                   className="h-full rounded-full bg-gradient-to-r from-gold-dark via-gold to-gold-light"
@@ -102,7 +98,6 @@ export default function YearlySummary({
                 />
               </div>
 
-              {/* Mini monthly sparkline */}
               <div className="mt-4 flex items-end gap-[3px] h-8">
                 {monthly.map((v, i) => {
                   const h = Math.max(4, (v / sparkMax) * 100);
@@ -123,7 +118,6 @@ export default function YearlySummary({
                 })}
               </div>
 
-              {/* Best month footer */}
               <div className="mt-2 flex items-center justify-between text-[10px] text-white/35">
                 <span>
                   Best: {hasBest ? MONTHS[bestMonth].slice(0, 3) : "—"}
