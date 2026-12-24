@@ -7,12 +7,12 @@ export default function CounterTabs({
   year,
   onSelect,
   onAdd,
-  onClearYear,
+  onDelete,
   totals,
 }) {
   const [adding, setAdding] = useState(false);
   const [name, setName] = useState("");
-  const [confirmClear, setConfirmClear] = useState(null);
+  const [confirmDelete, setConfirmDelete] = useState(null);
   const inputRef = useRef(null);
 
   useEffect(() => {
@@ -32,7 +32,7 @@ export default function CounterTabs({
     setName("");
   };
 
-  const clearTarget = counters.find((c) => c.id === confirmClear);
+  const deleteTarget = counters.find((c) => c.id === confirmDelete);
 
   return (
     <div className="flex items-center gap-2 flex-wrap">
@@ -69,23 +69,22 @@ export default function CounterTabs({
                 {(totals[c.id] || 0).toLocaleString()}
               </span>
 
-              {/* ✕ — clears THIS counter for THIS year only */}
               <span
                 onClick={(e) => {
                   e.stopPropagation();
-                  setConfirmClear(c.id);
+                  setConfirmDelete(c.id);
                 }}
                 role="button"
                 tabIndex={0}
                 onKeyDown={(e) => {
                   if (e.key === "Enter" || e.key === " ") {
                     e.stopPropagation();
-                    setConfirmClear(c.id);
+                    setConfirmDelete(c.id);
                   }
                 }}
                 className="ml-1 opacity-0 group-hover:opacity-100 focus:opacity-100 transition text-white/30 hover:text-rose-400 cursor-pointer"
-                aria-label={`Clear ${c.name} data for ${year}`}
-                title={`Clear ${c.name} for ${year} only`}
+                aria-label={`Delete ${c.name} from ${year}`}
+                title={`Delete ${c.name} from ${year}`}
               >
                 <svg viewBox="0 0 20 20" className="w-3.5 h-3.5">
                   <path
@@ -154,16 +153,15 @@ export default function CounterTabs({
         )}
       </AnimatePresence>
 
-      {/* Confirmation — year-aware */}
       <AnimatePresence>
-        {confirmClear && clearTarget && (
+        {confirmDelete && deleteTarget && (
           <motion.div
-            key="confirm-clear"
+            key="confirm-delete"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm grid place-items-center p-4"
-            onClick={() => setConfirmClear(null)}
+            onClick={() => setConfirmDelete(null)}
           >
             <motion.div
               initial={{ opacity: 0, scale: 0.9, y: 20 }}
@@ -173,35 +171,35 @@ export default function CounterTabs({
               className="w-full max-w-md rounded-2xl border border-rose-400/30 bg-ink-800 p-6 shadow-2xl"
             >
               <h3 className="font-display text-lg text-white/90 mb-2">
-                Clear Counter Data?
+                Delete Counter?
               </h3>
               <p className="text-sm text-white/60 mb-5 leading-relaxed">
-                This removes{" "}
+                This permanently removes{" "}
                 <span className="text-gold uppercase font-semibold tracking-wide">
-                  {clearTarget.name}
+                  {deleteTarget.name}
                 </span>{" "}
-                from{" "}
+                and all its saved counts from{" "}
                 <span className="text-gold font-semibold tabular-nums">
                   {year}
-                </span>{" "}
-                only. Other years are untouched, and the counter stays available
-                for future entries.
+                </span>
+                . Other years are unaffected. You can add a new counter with the
+                same name afterward.
               </p>
               <div className="flex justify-end gap-2">
                 <button
-                  onClick={() => setConfirmClear(null)}
+                  onClick={() => setConfirmDelete(null)}
                   className="rounded-lg bg-white/5 px-4 py-2 text-sm text-white/70 hover:bg-white/10 transition"
                 >
                   Cancel
                 </button>
                 <button
                   onClick={() => {
-                    onClearYear(confirmClear);
-                    setConfirmClear(null);
+                    onDelete(confirmDelete);
+                    setConfirmDelete(null);
                   }}
                   className="rounded-lg bg-rose-500/20 border border-rose-400/40 px-4 py-2 text-sm text-rose-200 hover:bg-rose-500/30 transition"
                 >
-                  Clear {year}
+                  Delete from {year}
                 </button>
               </div>
             </motion.div>

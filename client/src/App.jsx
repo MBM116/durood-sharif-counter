@@ -127,7 +127,7 @@ export default function App() {
     return set.size;
   }, [counters, countsByCounter]);
 
-  /* ---- count change (debounced save) ---- */
+  /* ---- count change ---- */
   const handleCountChange = useCallback(
     (counterId, month, day, rawValue) => {
       if (!year) return;
@@ -204,8 +204,9 @@ export default function App() {
   /* ---- counters ---- */
   const addCounter = useCallback(
     async (name) => {
+      if (!year) return;
       try {
-        const created = await api.addCounter(name);
+        const created = await api.addCounter(year, name);
         setCounters((prev) => [...prev, created]);
         setCountsByCounter((prev) => ({ ...prev, [created.id]: {} }));
         setActiveCounterId(created.id);
@@ -214,7 +215,7 @@ export default function App() {
         notify(err.message, "error");
       }
     },
-    [notify],
+    [year, notify],
   );
 
   const renameCounter = useCallback(
@@ -234,42 +235,14 @@ export default function App() {
     [notify],
   );
 
-  // const deleteCounter = useCallback(
-  //   async (id) => {
-  //     if (counters.length <= 1) {
-  //       notify("At least one counter is required.", "error");
-  //       return;
-  //     }
-  //     try {
-  //       await api.deleteCounter(id);
-  //       setCounters((prev) => prev.filter((c) => c.id !== id));
-  //       setCountsByCounter((prev) => {
-  //         const n = { ...prev };
-  //         delete n[id];
-  //         return n;
-  //       });
-  //       setActiveCounterId((prev) => {
-  //         if (prev === id) return counters.find((c) => c.id !== id)?.id ?? null;
-  //         return prev;
-  //       });
-  //       notify("Counter removed.", "info");
-  //     } catch (err) {
-  //       notify(err.message, "error");
-  //     }
-  //   },
-  //   [counters, notify],
-  // );
-  /* ---- counters ---- */
-
-  const clearCounterYear = useCallback(
-    async (counterId) => {
+  const deleteCounter = useCallback(
+    async (id) => {
       if (!year) return;
-      const target = counters.find((c) => c.id === counterId);
+      const target = counters.find((c) => c.id === id);
       try {
-        await api.clearCounterYear(year, counterId);
+        await api.deleteCounter(id);
 
-        // Cancel any pending debounced saves + drafts for this counter only
-        const prefix = `${counterId}:`;
+        const prefix = `${id}:`;
         for (const k of Object.keys(timers.current)) {
           if (k.startsWith(prefix)) {
             clearTimeout(timers.current[k]);
@@ -282,14 +255,22 @@ export default function App() {
           return n;
         });
 
-        // Wipe only this counter's counts for the current year
-        setCountsByCounter((prev) => ({ ...prev, [counterId]: {} }));
-        if (Object.keys(timers.current).length === 0) setSaving(false);
+        setCounters((prev) => prev.filter((c) => c.id !== id));
+        setCountsByCounter((prev) => {
+          const n = { ...prev };
+          delete n[id];
+          return n;
+        });
+        setActiveCounterId((prev) => {
+          if (prev === id) {
+            const remaining = counters.filter((c) => c.id !== id);
+            return remaining[0]?.id ?? null;
+          }
+          return prev;
+        });
 
-        notify(
-          `${target?.name ?? "Counter"} cleared for ${year}. Other years untouched.`,
-          "info",
-        );
+        if (Object.keys(timers.current).length === 0) setSaving(false);
+        notify(`${target?.name ?? "Counter"} deleted from ${year}.`, "info");
       } catch (err) {
         notify(err.message, "error");
       }
@@ -397,75 +378,85 @@ export default function App() {
 
         {/* COUNTER TABS */}
         <section className="mt-10">
-          {/* <CounterTabs
-            counters={counters}
-            activeId={activeCounterId}
-            onSelect={setActiveCounterId}
-            onAdd={addCounter}
-            onDelete={deleteCounter}
-            totals={counterGrandTotals}
-          /> */}
           <CounterTabs
             counters={counters}
             activeId={activeCounterId}
             year={year}
             onSelect={setActiveCounterId}
             onAdd={addCounter}
-            onClearYear={clearCounterYear}
+            onDelete={deleteCounter}
             totals={counterGrandTotals}
           />
         </section>
 
-        {/* ACTIVE COUNTER GRID */}
-        {activeCounter && (
-          <section className="mt-6">
+        {/* GRID / EMPTY STATE */}
+        <section className="mt-6">
+          {counters.length === 0 ? (
             <motion.div
-              key={activeCounter.id}
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.35 }}
-              className="flex flex-wrap items-end justify-between gap-4 mb-5"
+              className="rounded-2xl border border-dashed border-gold/20 bg-ink-800/40 p-12 text-center"
             >
-              <div className="flex-1 min-w-[200px]">
-                <label className="text-[10px] uppercase tracking-[0.3em] text-white/40 block mb-2">
-                  Counter Title (editable)
-                </label>
-                <CounterTitleInput
-                  counter={activeCounter}
-                  onRename={renameCounter}
-                />
-              </div>
-              <div className="text-right">
-                <p className="text-[10px] uppercase tracking-[0.3em] text-white/40 mb-1">
-                  Counter Total
-                </p>
-                <p className="font-display text-3xl text-gold tabular-nums">
-                  {(counterGrandTotals[activeCounter.id] || 0).toLocaleString()}
-                </p>
-              </div>
+              <p className="font-display text-lg text-white/60 mb-2">
+                No counters for {year}
+              </p>
+              <p className="text-sm text-white/40">
+                Click <span className="text-gold">+ Add Counter</span> above to
+                create your first counter for this year.
+              </p>
             </motion.div>
+          ) : activeCounter ? (
+            <>
+              <motion.div
+                key={activeCounter.id}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.35 }}
+                className="flex flex-wrap items-end justify-between gap-4 mb-5"
+              >
+                <div className="flex-1 min-w-[200px]">
+                  <label className="text-[10px] uppercase tracking-[0.3em] text-white/40 block mb-2">
+                    Counter Title (editable)
+                  </label>
+                  <CounterTitleInput
+                    counter={activeCounter}
+                    onRename={renameCounter}
+                  />
+                </div>
+                <div className="text-right">
+                  <p className="text-[10px] uppercase tracking-[0.3em] text-white/40 mb-1">
+                    Counter Total
+                  </p>
+                  <p className="font-display text-3xl text-gold tabular-nums">
+                    {(
+                      counterGrandTotals[activeCounter.id] || 0
+                    ).toLocaleString()}
+                  </p>
+                </div>
+              </motion.div>
 
-            <div className="grid gap-5 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-              {MONTHS.map((name, i) => (
-                <MonthCard
-                  key={`${activeCounter.id}-${year}-${i}`}
-                  index={i}
-                  name={name}
-                  monthIndex={i}
-                  year={year}
-                  counterId={activeCounter.id}
-                  days={days[i]}
-                  counts={activeCounts}
-                  drafts={drafts}
-                  total={activeMonthly[i] || 0}
-                  maxTotal={activeMax}
-                  onChange={handleCountChange}
-                  onBlur={handleBlur}
-                />
-              ))}
-            </div>
-          </section>
-        )}
+              <div className="grid gap-5 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                {MONTHS.map((name, i) => (
+                  <MonthCard
+                    key={`${activeCounter.id}-${year}-${i}`}
+                    index={i}
+                    name={name}
+                    monthIndex={i}
+                    year={year}
+                    counterId={activeCounter.id}
+                    days={days[i]}
+                    counts={activeCounts}
+                    drafts={drafts}
+                    total={activeMonthly[i] || 0}
+                    maxTotal={activeMax}
+                    onChange={handleCountChange}
+                    onBlur={handleBlur}
+                  />
+                ))}
+              </div>
+            </>
+          ) : null}
+        </section>
       </main>
 
       <AnimatePresence>

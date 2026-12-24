@@ -16,9 +16,12 @@ export const api = {
   addYear: (year) =>
     request("/years", { method: "POST", body: JSON.stringify({ year }) }),
   year: (year) => request(`/years/${year}`),
-  counters: () => request("/counters"),
-  addCounter: (name) =>
-    request("/counters", { method: "POST", body: JSON.stringify({ name }) }),
+  counters: (year) => request(`/counters${year ? `?year=${year}` : ""}`),
+  addCounter: (year, name) =>
+    request("/counters", {
+      method: "POST",
+      body: JSON.stringify({ year, name }),
+    }),
   renameCounter: (id, name) =>
     request(`/counters/${id}`, {
       method: "PATCH",
@@ -30,6 +33,4 @@ export const api = {
       method: "PUT",
       body: JSON.stringify({ counterId, month, day, count }),
     }),
-  clearCounterYear: (year, counterId) =>
-    request(`/years/${year}/counters/${counterId}`, { method: "DELETE" }),
 };
