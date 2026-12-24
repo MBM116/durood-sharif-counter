@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Durood Sharif">
+  <defs>
+    <!-- obsidian body -->
+    <linearGradient id="vip-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1b1b26"/>
+      <stop offset="55%" stop-color="#0d0d13"/>
+      <stop offset="100%" stop-color="#060609"/>
+    </linearGradient>
+
+    <!-- central gold aura -->
+    <radialGradient id="vip-glow" cx="50%" cy="42%" r="60%">
+      <stop offset="0%" stop-color="#d4af37" stop-opacity="0.50"/>
+      <stop offset="60%" stop-color="#d4af37" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#d4af37" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- gold for the star -->
+    <linearGradient id="vip-gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8ecb6"/>
+      <stop offset="45%" stop-color="#d4af37"/>
+      <stop offset="100%" stop-color="#8b6f1f"/>
+    </linearGradient>
+
+    <!-- gold rim -->
+    <linearGradient id="vip-ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f5e6a3"/>
+      <stop offset="50%" stop-color="#d4af37"/>
+      <stop offset="100%" stop-color="#7a6019"/>
+    </linearGradient>
+
+    <!-- diagonal shine -->
+    <linearGradient id="vip-shine" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.14"/>
+      <stop offset="48%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- squircle body -->
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#vip-bg)"/>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#vip-glow)"/>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#vip-shine)"/>
+
+  <!-- gold rim + inner hairline -->
+  <rect x="2.8" y="2.8" width="58.4" height="58.4" rx="14.4"
+        fill="none" stroke="url(#vip-ring)" stroke-width="1.8"/>
+  <rect x="7" y="7" width="50" height="50" rx="11"
+        fill="none" stroke="#d4af37" stroke-opacity="0.30" stroke-width="0.6"/>
+
+  <!-- star (same motif as the app header) -->
+  <g transform="translate(32 32) scale(2.05) translate(-11 -11.2)">
+    <path d="M12 2.2l2.7 6.3 6.8.6-5.2 4.5 1.6 6.6L12 16.7 6.1 20.2l1.6-6.6L2.5 9.1l6.8-.6L12 2.2z"
+          fill="url(#vip-gold)" stroke="#6d5516" stroke-width="0.4" stroke-linejoin="round"/>
+  </g>
+
+  <!-- luxury glint -->
+  <path d="M49 11.4l0.9 2.1 2.1 0.9-2.1 0.9-0.9 2.1-0.9-2.1-2.1-0.9 2.1-0.9z"
+        fill="#fff6d0" opacity="0.85"/>
+</svg>
