@@ -260,12 +260,14 @@ app.put("/api/years/:year/count", (req, res) => {
 });
 
 // old cammand to run the server
-app.listen(PORT, () =>
-  console.log(`✦ Durood API running on http://localhost:${PORT}`),
-);
+// app.listen(PORT, () =>
+//   console.log(`✦ Durood API running on http://localhost:${PORT}`),
+// );
 
 // new command to run the server with LAN access
 
-// app.listen(PORT, '0.0.0.0', () => {
-//   console.log(`✦ Durood API running on http://localhost:${PORT} (LAN accessible)`);
-// });
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(
+    `✦ Durood API running on http://localhost:${PORT} (LAN accessible)`,
+  );
+});
